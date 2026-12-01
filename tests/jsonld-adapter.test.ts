@@ -1,0 +1,3 @@
+import { describe, expect, it } from "vitest";
+import { extractJsonLdEvents } from "@/lib/extraction/adapters/jsonLd";
+describe("JSON-LD event extraction",()=>{it("extracts public Event markup",()=>{const events=extractJsonLdEvents(`<script type="application/ld+json">{"@context":"https://schema.org","@type":"Event","name":"Chicago AI meetup","startDate":"2099-01-01T18:00:00-06:00","url":"/events/ai","location":{"name":"The Loop","address":{"addressLocality":"Chicago"}}}</script>`,"https://example.org/events");expect(events).toEqual([expect.objectContaining({title:"Chicago AI meetup",url:"https://example.org/events/ai",location:"The Loop, Chicago"})])})})

@@ -39,10 +39,13 @@ declare namespace __next_route_internal_types__ {
     | `/api/events`
     | `/api/events/export`
     | `/api/events/featured`
+    | `/api/events/refresh`
+    | `/api/run-export`
     | `/api/sources`
     | `/api/stats`
     | `/api/sync/status`
     | `/calendar`
+    | `/discover`
     | `/explore`
     | `/pipeline`
   type DynamicRoutes<T extends string = string> = 

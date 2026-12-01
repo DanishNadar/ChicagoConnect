@@ -2,6 +2,7 @@
 node_modules/
 .next/
 out/
+exports/
 
 # Local environment and logs
 .env.local

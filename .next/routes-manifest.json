@@ -64,6 +64,12 @@
       "namedRegex": "^/calendar(?:/)?$"
     },
     {
+      "page": "/discover",
+      "regex": "^/discover(?:/)?$",
+      "routeKeys": {},
+      "namedRegex": "^/discover(?:/)?$"
+    },
+    {
       "page": "/explore",
       "regex": "^/explore(?:/)?$",
       "routeKeys": {},

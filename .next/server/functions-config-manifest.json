@@ -7,6 +7,10 @@
     "/api/cron/sync-events": {
       "maxDuration": 60
     },
-    "/api/events/export": {}
+    "/api/events/export": {},
+    "/api/events/refresh": {},
+    "/api/run-export": {
+      "maxDuration": 60
+    }
   }
 }

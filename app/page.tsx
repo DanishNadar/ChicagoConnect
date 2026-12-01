@@ -1,7 +1,18 @@
-import Link from "next/link";
-import { Suspense } from "react";
-import { EventCard } from "@/components/event-card";
-import { SearchForm } from "@/components/search-form";
-import { InterestPicker } from "@/components/interest-picker";
-import { getStats, listEvents } from "@/lib/events";
-export default async function Discover() { const [stats, data] = await Promise.all([getStats(),listEvents({sort:"relevant",limit:6})]); return <main className="shell"><section className="hero"><span className="eyebrow">● Chicago, Illinois</span><h1>Find Your Next Connection.</h1><p>A considered feed of professional, technical, and founder events across Chicago—ranked for ambitious people who want to meet the right room.</p><Suspense fallback={<div className="search glass"/>}><SearchForm /></Suspense></section><section className="metrics">{[[stats.upcoming,"Upcoming events"],[stats.free,"Free events"],[stats.thisWeek,"This week"],[stats.sources,"Active sources"]].map(([n,l])=><div className="metric glass" key={String(l)}><b>{n}</b><span>{l}</span></div>)}</section><section><div className="sectionHead"><div><span className="eyebrow">Curated by signal</span><h2>Featured opportunities</h2></div><Link className="muted" href="/explore">Explore all →</Link></div>{data.items.length?<div className="cards">{data.items.map(event=><EventCard key={event.id} event={event}/>)}</div>:<div className="empty glass"><h3>Discovery is ready for its first sync.</h3><p>Connect Supabase, apply the migration, then run the authorized sync to populate verified Chicago events.</p><Link className="button" href="/pipeline">View pipeline</Link></div>}<InterestPicker /></section></main>; }
+import { RunExport } from "@/components/run-export";
+
+export const metadata = { title:"Chicago Connect · Event export" };
+
+export default function Home() {
+  return (
+    <main className="shell page" style={{ maxWidth: 760 }}>
+      <span className="eyebrow">Event extraction workflow</span>
+      <h1>Export Chicago events</h1>
+      <p className="muted">
+        Scans every configured public source live, extracts and classifies upcoming events, and downloads
+        the same <code>chicago-connect-events-YYYY-MM-DD.xlsx</code> workbook produced by <code>npm run export:events</code>
+        (a &ldquo;Networking events&rdquo; sheet plus an &ldquo;Export information&rdquo; sheet).
+      </p>
+      <RunExport />
+    </main>
+  );
+}

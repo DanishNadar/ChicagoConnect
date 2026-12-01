@@ -1,7 +1,7 @@
 import ExcelJS from "exceljs";
 
-type ExportEvent = { title:string; description:string|null; organizer:string|null; startDate:Date; endDate:Date|null; timezone:string; venueName:string|null; streetAddress:string|null; neighborhood:string|null; city:string; state:string; categories:string[]; tags:string[]; isFree:boolean|null; priceMin:number|null; priceMax:number|null; currency:string|null; registrationUrl:string; sourceUrl:string; sourceName:string; relevanceScore:number; status:string; lastVerifiedAt:Date|null };
-const chicagoDate = (value: Date | null) => value ? new Intl.DateTimeFormat("en-US", { timeZone:"America/Chicago", dateStyle:"medium", timeStyle:"short" }).format(value) : null;
+type ExportEvent = { title:string; description:string|null; organizer:string|null; startDate:Date; endDate:Date|null; timezone:string; venueName:string|null; streetAddress:string|null; neighborhood:string|null; city:string; state:string; categories:string[]; tags:string[]; isFree:boolean|null; priceMin:number|null; priceMax:number|null; currency:string|null; registrationUrl:string; sourceUrl:string; sourceName:string; relevanceScore:number; status:string; lastVerifiedAt?:Date|null };
+const chicagoDate = (value: Date | null | undefined) => value ? new Intl.DateTimeFormat("en-US", { timeZone:"America/Chicago", dateStyle:"medium", timeStyle:"short" }).format(value) : null;
 
 export async function buildEventWorkbook(events: ExportEvent[], filters: Record<string, string | undefined>) {
   const workbook = new ExcelJS.Workbook();
