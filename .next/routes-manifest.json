@@ -18,32 +18,7 @@
     "afterFiles": [],
     "fallback": []
   },
-  "dynamicRoutes": [
-    {
-      "page": "/api/events/[id]",
-      "regex": "^/api/events/([^/]+?)(?:/)?$",
-      "routeKeys": {
-        "nxtPid": "nxtPid"
-      },
-      "namedRegex": "^/api/events/(?<nxtPid>[^/]+?)(?:/)?$"
-    },
-    {
-      "page": "/api/events/[id]/ics",
-      "regex": "^/api/events/([^/]+?)/ics(?:/)?$",
-      "routeKeys": {
-        "nxtPid": "nxtPid"
-      },
-      "namedRegex": "^/api/events/(?<nxtPid>[^/]+?)/ics(?:/)?$"
-    },
-    {
-      "page": "/events/[id]",
-      "regex": "^/events/([^/]+?)(?:/)?$",
-      "routeKeys": {
-        "nxtPid": "nxtPid"
-      },
-      "namedRegex": "^/events/(?<nxtPid>[^/]+?)(?:/)?$"
-    }
-  ],
+  "dynamicRoutes": [],
   "staticRoutes": [
     {
       "page": "/",
@@ -56,30 +31,6 @@
       "regex": "^/_not\\-found(?:/)?$",
       "routeKeys": {},
       "namedRegex": "^/_not\\-found(?:/)?$"
-    },
-    {
-      "page": "/calendar",
-      "regex": "^/calendar(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/calendar(?:/)?$"
-    },
-    {
-      "page": "/discover",
-      "regex": "^/discover(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/discover(?:/)?$"
-    },
-    {
-      "page": "/explore",
-      "regex": "^/explore(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/explore(?:/)?$"
-    },
-    {
-      "page": "/pipeline",
-      "regex": "^/pipeline(?:/)?$",
-      "routeKeys": {},
-      "namedRegex": "^/pipeline(?:/)?$"
     }
   ],
   "dataRoutes": [],

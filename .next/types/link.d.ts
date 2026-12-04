@@ -33,25 +33,8 @@ declare namespace __next_route_internal_types__ {
 
   type StaticRoutes = 
     | `/`
-    | `/api/admin/sync`
-    | `/api/categories`
-    | `/api/cron/sync-events`
-    | `/api/events`
-    | `/api/events/export`
-    | `/api/events/featured`
-    | `/api/events/refresh`
     | `/api/run-export`
-    | `/api/sources`
-    | `/api/stats`
-    | `/api/sync/status`
-    | `/calendar`
-    | `/discover`
-    | `/explore`
-    | `/pipeline`
-  type DynamicRoutes<T extends string = string> = 
-    | `/api/events/${SafeSlug<T>}`
-    | `/api/events/${SafeSlug<T>}/ics`
-    | `/events/${SafeSlug<T>}`
+  type DynamicRoutes<T extends string = string> = never
 
   type RouteImpl<T> = 
     | StaticRoutes

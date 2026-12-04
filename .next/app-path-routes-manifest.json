@@ -1,22 +1,5 @@
 {
-  "/api/events/[id]/route": "/api/events/[id]",
-  "/api/events/[id]/ics/route": "/api/events/[id]/ics",
-  "/api/events/featured/route": "/api/events/featured",
-  "/api/categories/route": "/api/categories",
-  "/api/sources/route": "/api/sources",
-  "/api/sync/status/route": "/api/sync/status",
-  "/api/stats/route": "/api/stats",
-  "/api/events/route": "/api/events",
   "/_not-found/page": "/_not-found",
-  "/api/admin/sync/route": "/api/admin/sync",
-  "/api/cron/sync-events/route": "/api/cron/sync-events",
-  "/api/events/export/route": "/api/events/export",
-  "/api/events/refresh/route": "/api/events/refresh",
   "/api/run-export/route": "/api/run-export",
-  "/calendar/page": "/calendar",
-  "/explore/page": "/explore",
-  "/discover/page": "/discover",
-  "/pipeline/page": "/pipeline",
-  "/events/[id]/page": "/events/[id]",
   "/page": "/"
 }

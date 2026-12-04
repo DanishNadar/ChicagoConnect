@@ -3,7 +3,7 @@ import { runExportWorkflow } from "@/lib/export-workflow";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
-// Sources are scanned in parallel with ~12s timeouts each; leave generous headroom.
+// Sources are scanned in parallel with ~12s timeouts each; leave generous headroom
 export const maxDuration = 60;
 
 const RATE_LIMIT_MS = 30_000;
@@ -19,16 +19,13 @@ export async function POST(request: NextRequest) {
   runs.set(ip, Date.now());
   try {
     const result = await runExportWorkflow("Chicago Connect web app");
-    return new Response(result.workbook as BodyInit, {
-      headers: {
-        "content-type": "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
-        "content-disposition": `attachment; filename="${result.filename}"`,
-        "cache-control": "private, no-store",
-        "x-export-filename": result.filename,
-        "x-export-events": String(result.events),
-        "x-export-sources": encodeURIComponent(JSON.stringify(result.sources)),
-      },
-    });
+    return NextResponse.json({
+      filename: result.filename,
+      events: result.events,
+      excluded: result.excluded,
+      sources: result.sources,
+      workbookBase64: Buffer.from(result.workbook).toString("base64"),
+    }, { headers: { "cache-control": "private, no-store" } });
   } catch (error) {
     return NextResponse.json({ error: error instanceof Error ? error.message : "Export failed" }, { status: 502, headers: { "cache-control": "no-store" } });
   }

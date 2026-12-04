@@ -1,1 +1,0 @@
-import { NextResponse } from "next/server";import { cacheAgeSeconds,eventCache } from "@/lib/event-cache";export async function GET(){const cache=await eventCache();return NextResponse.json({data:{fetchedAt:cache.fetchedAt,cacheAgeSeconds:cacheAgeSeconds(),events:cache.events.length,sources:cache.sources}})}
